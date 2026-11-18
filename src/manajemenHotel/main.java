@@ -15,7 +15,8 @@ public class Main {
         
         // Kamar Standard
         daftarKamar.add(new KamarStandard("101", "2 orang"));
-        daftarKamar.add(new KamarStandard("102", "2 orang"));
+        daftarKamar.add(new KamarSuperBanget("102", "2 orang"));
+        //daftarKamar.add(new KamarStandard("102", "2 orang"));
         daftarKamar.add(new KamarStandard("103", "2 orang"));
 
         // Kamar Deluxe
