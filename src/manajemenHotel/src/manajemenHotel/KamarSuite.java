@@ -9,4 +9,10 @@ public class KamarSuite extends Kamar {
         super(NomorKamar, "Suite", JenisKasur, 750000.0, "AC, TV, Kasur, Kamar Mandi");
         setFasilitas(getFasilitas() + ", " + ruangTamu + ", " + balkon + ", " + bathup);
     }
+
+    @Override
+    public void tampilkanFasilitas() {
+        super.tampilkanFasilitas();
+        System.out.println("    Layanan Ekstra: Sarapan Keluarga & Akses Executive Lounge\n");
+    }
 }

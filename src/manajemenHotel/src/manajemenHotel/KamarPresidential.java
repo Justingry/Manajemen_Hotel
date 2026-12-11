@@ -13,4 +13,10 @@ public class KamarPresidential extends Kamar {
         super(NomorKamar, "Presidential", JenisKasur, 1000000.0, "AC, TV, Kasur, Kamar Mandi");
         setFasilitas(getFasilitas() + ", " + jacuzzi + ", " + kamarTerpisah + ", " + miniBar + ", " + ruangMakan + ", " + ruangTamu + ", " + walkInCloset + ", " + balkon);
     }
+
+    @Override
+    public void tampilkanFasilitas() {
+        super.tampilkanFasilitas();
+        System.out.println("    Layanan Ekstra: Butler Pribadi 24 Jam & Antar-Jemput Bandara VIP\n");
+    }
 }

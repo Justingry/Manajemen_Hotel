@@ -30,19 +30,29 @@ public class Kamar extends Hotel {
     public String getTipeKamar() { return TipeKamar; }
     public String getJenisKasur() { return JenisKasur; }
     public double getHargaPerMalam() { return hargaPerMalam; }
-    public void setHargaPerMalam(double hargaPerMalam) { this.hargaPerMalam = hargaPerMalam; }
+
+    public void setHargaPerMalam(double hargaPerMalam) throws InputTidakValidException {
+        if (hargaPerMalam <= 0) {
+            throw new InputTidakValidException("Harga per malam harus lebih dari Rp0.");
+        }
+        this.hargaPerMalam = hargaPerMalam;
+    }
+
     public String getFasilitas() { return fasilitas; }
     public void setFasilitas(String fasilitas) { this.fasilitas = fasilitas; }
     public boolean isTersedia() { return isTersedia; }
-    
-    public void setTersedia(boolean isTersedia) { 
-        this.isTersedia = isTersedia; 
-        if(!isTersedia) totalKamar--; else totalKamar++;
+
+    public void setTersedia(boolean isTersedia) {
+        if (this.isTersedia != isTersedia) {
+            this.isTersedia = isTersedia;
+            if (!isTersedia) totalKamar--;
+            else totalKamar++;
+        }
     }
 
     public void tampilkanFasilitas() {
-        System.out.println("[-] Kamar " + TipeKamar + " (" + NomorKamar + ")");
+        System.out.println("[-] Kamar " + TipeKamar + " (" + NomorKamar + ") | Kapasitas: " + JenisKasur);
         System.out.println("    Fasilitas: " + fasilitas);
-        System.out.println("    Harga: Rp" + hargaPerMalam + " | Status: " + (isTersedia ? "Tersedia" : "Dipesan") + "\n");
+        System.out.println("    Harga: Rp" + hargaPerMalam + " | Status: " + (isTersedia ? "Tersedia" : "Dipesan"));
     }
 }
